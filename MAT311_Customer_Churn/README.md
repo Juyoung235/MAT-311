@@ -35,8 +35,7 @@ MAT311_Customer_Churn folder in Terminal or VS Code.
 
 2. Set up your Python environment and install the package:
 
-   ```
-   PowerShell
+   ```PowerShell
    conda create -n mat311_churn python=3.11 -y
    conda activate mat311_churn
    python -m pip install -r requirements.txt
@@ -45,8 +44,7 @@ MAT311_Customer_Churn folder in Terminal or VS Code.
 3. The provided `train.csv` and `test.csv` files are located in the `data/raw/` folder. Keep this name and location when replacing with the new Kaggle download.
 4. Run the entire workflow from the project folder:
 
-   ```
-   PowerShell
+   ```PowerShell
    python main.py
    ```
 
