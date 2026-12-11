@@ -11,7 +11,6 @@ MAT311_Customer_Churn/
 ├── main.py
 ├── requirements.txt
 ├── README.md
-├── CODE_ORIGIN.md
 ├── data/
 │   ├── raw/train.csv
 │   ├── raw/test.csv
@@ -76,7 +75,7 @@ compares depths of 10, 12, 14, 16, and 18 and minimum leaf sizes of
 100, 150, and 200 with criterion="gini". The selected tree is trained
 again on all labeled rows before predicting the Kaggle test data.
 
-The output table contains each model's ROC, AUC, accuracy, precision, recall, specificity, and F1 score. Each model includes a confusion matrix, and the figure compares the ROC curves with the validation metrics. Each submission file contains CustomerID and the predicted probability of Churn = 1, in the original test.csv row order.
+The output table contains each model's ROC AUC, accuracy, precision, recall, specificity, and F1 score. Each model includes a confusion matrix, and the figure compares the ROC curves with the validation metrics. Each submission file contains CustomerID and the predicted probability of Churn = 1, in the original test.csv row order.
 
 ## Local Validation Results
 
