@@ -7,7 +7,7 @@ This repository uses the provided customer churn CSV files to compare a baseline
 ## Directory structure
 
 ```text
-mat311_customer_churn_juyoung_jung/
+MAT311_Customer_Churn/
 ├── main.py
 ├── requirements.txt
 ├── README.md
@@ -30,24 +30,27 @@ mat311_customer_churn_juyoung_jung/
 
 ## How to Run
 
-1. After extracting the ZIP file, open the `mat311_customer_churn_juyoung_jung` folder in Terminal or VS Code.
+1. After downloading and extracting the repository ZIP, open the
+MAT311_Customer_Churn folder in Terminal or VS Code.
 
 2. Set up your Python environment and install the package:
 
-   ```PowerShell
+   ```
+   PowerShell
    conda create -n mat311_churn python=3.11 -y
    conda activate mat311_churn
-   python -m pip install -r requirements.텍스트
+   python -m pip install -r requirements.txt
    ```
 
 3. The provided `train.csv` and `test.csv` files are located in the `data/raw/` folder. Keep this name and location when replacing with the new Kaggle download.
 4. Run the entire workflow from the project folder:
 
-   ```PowerShell
-   Python main.Pie
+   ```
+   PowerShell
+   python main.py
    ```
 
-5. To check each experiment cell individually, open `notebooks/customer_churn_final.ipynb`, select the above environment as the kernel, and run all the cells. IPYNB works when the VS Code working directory is the project folder or the `notebooks` folder. For reproducible workflows in the repository, please visit `main.py .
+5. To check each experiment cell individually, open `notebooks/customer_churn_final.ipynb`, select the above environment as the kernel, and run all the cells. ipynb works when the VS Code working directory is the project folder or the `notebooks` folder. For reproducible workflows in the repository, please visit `main.py`.
 
 6. Find the graphs in the `figures/` folder and the three prediction files in the `submissions/` folder. If you need public scores, upload the CSV file directly to Kaggle.
 
@@ -55,23 +58,37 @@ mat311_customer_churn_juyoung_jung/
 
 ## Data Preparation and Model Comparison
 
-Remove the customer from the original IPYNBModel inputs include ID, customer status, payment delay, two date strings, and churn data. Change 'Support Calls = none' to 0 and add 'Days After Due = Last Payment Date - Last Due Date'. Since the date only includes the month and day, the same year is used for subtraction. The characteristic matrix has 10 columns.
+I removed CustomerID, Customer Status, Payment Delay, Last Due Date,
+Last Payment Date, and Churn from the model inputs. I changed "none"
+in Support Calls to 0 and added Days After Due by subtracting
+Last Due Date from Last Payment Date. The final dataset has 10 features.
 
-The training CSV has 303,124 rows, and the provided test CSV has 133,776 rows. In the learning file, the customer state matches the dropout exactly, and all test states are enabled. Payment delays were omitted in the training row at 29.14%, and not at all in the test row. This mismatch explains why the regional score was high but the Kaggle score was low when payment delays occurred.
+The training CSV has 303,124 rows, and the test CSV has 133,776 rows.
+In the training data, Customer Status matches Churn exactly, but all
+customers in the test data are active. Payment Delay is missing in
+29.14% of the training rows, but has no missing values in the test data.
+This difference may explain why the local score was high while the
+Kaggle score was low when I used Payment Delay.
 
-All three models use the same 70/30 training/validation split (`random_state=42`). The baseline uses the dropout rate by support call group. After preprocessing, the k-NN model compares `k=5, 15, 38` and uses 12,000 fixed-layer samples for practical experimental purposes. The decision tree uses the `criterion=gini` option to search with depths of 10, 12, 14, 16, and 18 and minimum leaf sizes of 100, 150, and 200. Respecify the selected tree to all labeled rows in the submission CSV.
+All three models use the same validation rows from a 70/30 split
+(random_state=42). The baseline uses the churn rate of each support
+call group. The k-NN model compares k=5, 15, and 38 using a stratified
+sample of 12,000 training rows to reduce runtime. The Decision Tree
+compares depths of 10, 12, 14, 16, and 18 and minimum leaf sizes of
+100, 150, and 200 with criterion="gini". The selected tree is trained
+again on all labeled rows before predicting the Kaggle test data.
 
-The output table contains each model's ROC, AUC, accuracy, precision, recall, specificity, and F1 score. Each model includes a confusion matrix, and the figure compares the ROC curves with the validation metrics. The three CSV files contain customer informationIn the original test row order, predict the ID and dropout probability (= 1).
+The output table contains each model's ROC, AUC, accuracy, precision, recall, specificity, and F1 score. Each model includes a confusion matrix, and the figure compares the ROC curves with the validation metrics. Each submission file contains CustomerID and the predicted probability of Churn = 1, in the original test.csv row order.
 
-## Regional Result Reproduction
+## Local Validation Results
 
-These results were obtained by placing the CSV file inside this ZIP folder and running it with the default settings. These scores are not Kaggle public scores, but those in the reserved validation row.
+These results were obtained by placing the CSV file inside this ZIP folder and running it with the default settings. 
 
 | Model | Validation ROC AUC | Selected Settings |
 |---|---:|---|
-| Reference Line | 0.74765 | 5 at Support Close |
-| k-NN | 0.91498 | k = 38, number of sampled training iterations = 12,000 |
-| Decesion Tree | 0.94676 | max_depth = 14, min_samples_leaf = 200, gini |
+| Baseline | 0.74765 | Support Calls cutoff = 5 |
+| k-NN | 0.91498 | k = 38, training sample size = 12,000 |
+| Decision Tree | 0.94676 | max_depth = 14, min_samples_leaf = 200, gini |
 
 ## What I learned and reflection
 
